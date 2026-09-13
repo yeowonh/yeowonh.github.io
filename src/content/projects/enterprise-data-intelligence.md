@@ -1,6 +1,6 @@
 ---
 title: Enterprise Data Intelligence Platform
-summary: Launched a self-service AI data product across Web, MCP, and Slack, helping teams move from a data question to an evidence-backed answer without waiting on a specialist.
+summary: Turned tacit business knowledge into reusable data context, connecting domain definitions, business rules, and lineage in a self-service AI platform across Web, MCP, and Slack.
 category: Enterprise AI
 period: 'Jan 2026 to Present'
 role: 'Analytics Engineer · Product, RAG, evaluation'
@@ -16,31 +16,44 @@ order: 70
 
 ## Problem
 
-Enterprise data is rarely difficult to use for a single reason. Tables, business definitions,
-ownership, and lineage live in different places, while the context needed to use them safely often
-remains with a small group of specialists. Keyword search alone cannot bridge those gaps, and an
-ungoverned language model can produce a plausible answer without enough evidence.
+**Finding a table was only the first step. Understanding how the business uses it still required an expert.**
+Metric definitions, status-code meanings, aggregation criteria, and exceptions often lived in
+people’s experience, past queries, and scattered documents. A schema could describe a column
+without explaining which records should count or why two similar metrics differed.
 
-The goal was to turn scattered data knowledge into a dependable product that helps business users
-move from a question to a trustworthy answer without making analysts the bottleneck for every
-request.
+The goal was to make this **tacit business knowledge explicit, reviewable, and reusable**—so both
+people and AI could work from the same business context instead of rediscovering it in each conversation.
 
 ## Approach
 
-- **Unified discovery around user intent.** Connected catalog search, business terminology, lineage,
-  and natural-language query workflows so users can explore context before acting on an answer.
-- **Designed the agent for evidence and safe execution.** Built retrieval and decision workflows
-  with permission checks, guarded query execution, and clear evidence surfaces rather than relying
-  on fluent generation alone.
-- **Made quality measurable.** Established a golden evaluation set, scheduled consistency checks,
-  product telemetry, and session-level scoring, then reviewed failures on a fixed cadence to guide
-  the next iteration.
-- **Made product improvement evidence-led.** User feedback and recurring answer gaps became
-  reviewable knowledge candidates, giving domain experts a clear way to improve the system without
-  editing prompts or code.
-- **Met users in their existing workflow.** Delivered the experience through a web product and an
-  MCP interface for AI development tools, with multi-turn conversation and practical answer
-  refinement features for non-engineers.
+- **Captured business context through expert input.** Combined service guidelines, terminology,
+  reference SQL, and feedback with a knowledge-interview workflow. Domain experts could answer
+  targeted questions; their responses and evaluation cases became candidates for review.
+- **Connected meaning to physical data.** Used an ontology and glossary layer to organize business
+  concepts, definitions, and aliases alongside table and column context. This gave retrieval a
+  business vocabulary beyond table-name matching.
+- **Made that context inspectable in the web UI.** Built a lineage explorer for upstream/downstream
+  relationships and data layers, with table details for column meanings, derivations, and source
+  references. Service-level terminology and documentation helped users understand both where
+  data came from and what it meant.
+- **Kept knowledge improvement reviewable.** Distinguished submitted knowledge candidates from
+  reviewed and applied knowledge. Expert corrections and recurring answer gaps fed a workflow
+  for improving the shared knowledge base and evaluation cases.
+- **Delivered evidence-backed answers in everyday workflows.** Connected this context to RAG
+  and natural-language query workflows across Web, MCP, and Slack, with permission checks,
+  guarded execution, and visible evidence.
+- **Measured quality continuously.** Used a golden evaluation set, scheduled consistency checks,
+  product telemetry, and session-level scoring to guide iteration.
+
+## Why business knowledge matters
+
+A question such as “How many completed transactions did we have?” needs more than valid SQL.
+It needs an agreed definition of completion, a treatment of cancellations, and a date basis.
+These are examples of business decisions that a table schema alone cannot resolve.
+
+**The product connects three kinds of context:** ontology explains the business meaning;
+lineage explains the data’s origin and transformations; expert-reviewed knowledge explains
+how to interpret and use it. Together, they make an answer easier to inspect and reuse.
 
 ## Result
 

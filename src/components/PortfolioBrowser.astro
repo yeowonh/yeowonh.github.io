@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { normalizeSearch } from '../lib/projectSearch';
+
+interface Props { locale?: 'en' | 'ko' }
+const { locale = 'en' } = Astro.props;
+const ko = locale === 'ko';
+const [english, korean] = await Promise.all([
+  getCollection('projects', ({ data }) => !data.draft),
+  getCollection('projectsKo', ({ data }) => !data.draft),
+]);
+const entries = (ko ? korean : english).sort((a, b) => b.data.order - a.data.order);
+const alternatives = new Map((ko ? english : korean).map(entry => [entry.id, entry]));
+const categories = [...new Set(entries.map(entry => entry.data.category))];
+const suggestions = ['RAG', 'Python', 'SQL', 'NLP', ko ? '리니지' : 'Lineage', ko ? '암묵지' : 'Tacit knowledge'];
+const copy = ko ? {
+  label: '프로젝트 검색', placeholder: '예: RAG, Python SQL, 비즈니스 암묵지',
+  help: '기술·역할·프로젝트 내용으로 검색하세요. 여러 단어를 입력하면 모두 포함하는 프로젝트를 찾습니다.',
+  clear: '검색어 지우기', suggestions: '추천 키워드', category: '분야 선택', all: '전체',
+  empty: '일치하는 프로젝트가 없습니다.', retry: '다른 키워드를 입력하거나 필터를 초기화해 보세요.', reset: '전체 프로젝트 보기',
+} : {
+  label: 'Search projects', placeholder: 'Try RAG, Python SQL, or tacit knowledge',
+  help: 'Search skills, roles, and project details. Multiple words narrow results to projects matching every word.',
+  clear: 'Clear search', suggestions: 'Suggested keywords', category: 'Filter by category', all: 'All',
+  empty: 'No matching projects.', retry: 'Try another keyword or reset the filters.', reset: 'Show all projects',
+};
+function searchableText(entry: (typeof entries)[number]) {
+  return [entry.data.title, entry.data.summary, entry.data.category, entry.data.role,
+    entry.data.organization, ...entry.data.stack, entry.body ?? ''].join(' ');
+}
+---
+
+<portfolio-browser data-locale={locale}>
+  <div class="search-controls" hidden>
+    <div class="search-box" role="search" aria-label={copy.label}>
+      <label for="project-search">{copy.label}</label>
+      <div class="input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input id="project-search" type="search" placeholder={copy.placeholder} aria-describedby="project-search-help" aria-controls="project-results" autocomplete="off" />
+        <button type="button" class="clear-search" aria-label={copy.clear} hidden>×</button>
+      </div>
+      <p id="project-search-help">{copy.help}</p>
+      <div class="suggestions" role="group" aria-label={copy.suggestions}>
+        <span>{copy.suggestions}</span>
+        {suggestions.map(keyword => <button type="button" data-keyword={keyword} aria-pressed="false">{keyword}</button>)}
+      </div>
+    </div>
+    <div class="category-filters" role="group" aria-label={copy.category}>
+      <button type="button" data-filter="" aria-pressed="true">{copy.all}</button>
+      {categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
+    </div>
+    <p class="result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  <ul class="proj-grid" id="project-results">
+    {entries.map(entry => {
+      const alternative = alternatives.get(entry.id);
+      const searchIndex = normalizeSearch(searchableText(entry) + ' ' + (alternative ? searchableText(alternative) : ''));
+      return <li data-category={entry.data.category} data-search={searchIndex}>
+        <a class="proj-card" href={`${ko ? '/ko' : ''}/projects/${entry.id}`}>
+          {entry.data.cover ? <Image class="thumb" src={entry.data.cover} alt={entry.data.coverAlt ?? entry.data.title} width={640} height={480} fit="contain" /> :
+            <div class:list={['thumb', entry.data.tint]}><span class="mark">{entry.data.mark || entry.data.title.slice(0, 2)}</span></div>}
+          <h3>{entry.data.title}</h3>
+          <p class="cat">{entry.data.category}</p>
+          <p class="project-excerpt">{entry.data.summary}</p>
+          <ul class="project-skills" aria-label={ko ? '기술 스택' : 'Technology stack'}>{entry.data.stack.map(skill => <li>{skill}</li>)}</ul>
+        </a>
+      </li>;
+    })}
+  </ul>
+  <div class="empty-state" hidden>
+    <h2>{copy.empty}</h2><p>{copy.retry}</p>
+    <button type="button" class="reset-filters">{copy.reset}</button>
+  </div>
+</portfolio-browser>
+
+<script>
+  import { matchesProject, normalizeSearch } from '../lib/projectSearch';
+
+  class PortfolioBrowser extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector<HTMLInputElement>('input[type="search"]')!;
+      const clear = this.querySelector<HTMLButtonElement>('.clear-search')!;
+      const items = [...this.querySelectorAll<HTMLLIElement>('.proj-grid > li')];
+      const filters = [...this.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const keywords = [...this.querySelectorAll<HTMLButtonElement>('[data-keyword]')];
+      const status = this.querySelector<HTMLElement>('.result-count')!;
+      const empty = this.querySelector<HTMLElement>('.empty-state')!;
+      let category = '';
+      const update = () => {
+        let count = 0;
+        items.forEach(item => {
+          item.hidden = !matchesProject(item.dataset.search ?? '', input.value, item.dataset.category ?? '', category);
+          if (!item.hidden) count++;
+        });
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+        keywords.forEach(button => button.setAttribute('aria-pressed', String(normalizeSearch(button.dataset.keyword ?? '') === normalizeSearch(input.value))));
+        clear.hidden = !input.value;
+        empty.hidden = count !== 0;
+        status.textContent = this.dataset.locale === 'ko' ? `전체 ${items.length}개 중 ${count}개 프로젝트` : `${count} of ${items.length} projects`;
+      };
+      input.addEventListener('input', event => { if (!(event as InputEvent).isComposing) update(); });
+      input.addEventListener('compositionend', update);
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !event.isComposing) { input.value = ''; update(); }
+      });
+      clear.onclick = () => { input.value = ''; update(); input.focus(); };
+      filters.forEach(button => { button.onclick = () => { category = button.dataset.filter ?? ''; update(); }; });
+      keywords.forEach(button => { button.onclick = () => { input.value = button.dataset.keyword ?? ''; update(); }; });
+      this.querySelector<HTMLButtonElement>('.reset-filters')!.onclick = () => {
+        category = ''; input.value = ''; update(); input.focus();
+      };
+      this.querySelector<HTMLElement>('.search-controls')!.hidden = false;
+      update();
+    }
+  }
+  if (!customElements.get('portfolio-browser')) customElements.define('portfolio-browser', PortfolioBrowser);
+</script>
+
+<style>
+  portfolio-browser { display: block; min-width: 0; }
+  [hidden] { display: none !important; }
+  .search-box { margin: 24px 0 18px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-inner); }
+  label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+  .input-row { display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+  .input-row:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .input-row svg { flex-shrink: 0; color: var(--muted); }
+  input { min-width: 0; width: 100%; padding: 12px 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; }
+  input::-webkit-search-cancel-button { display: none; }
+  input::placeholder { color: var(--muted); }
+  button { cursor: pointer; font: inherit; font-size: 14px; color: var(--ink-2); }
+  .clear-search { border: 0; background: transparent; min-width: 36px; min-height: 40px; font-size: 24px; }
+  #project-search-help { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .suggestions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .suggestions > span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .suggestions button { border: 1px solid var(--border); border-radius: 6px; background: var(--card); padding: 6px 10px; min-height: 36px; }
+  .suggestions button:hover, button[aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+  .category-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .category-filters button { padding: 7px 10px; min-height: 40px; border: 1px solid transparent; border-radius: 6px; background: transparent; }
+  .category-filters button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+  .result-count { color: var(--muted); font-size: 14px; margin: 16px 0 22px; }
+  .project-excerpt { margin-top: 9px; color: var(--ink-2); font-size: 14px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .project-skills li { padding: 3px 7px; font-size: 12px; color: var(--ink-2); border: 1px solid var(--border-soft); border-radius: 5px; background: var(--card-inner); }
+  .empty-state { padding: 40px 20px; border: 1px dashed var(--border); border-radius: var(--radius-sm); text-align: center; }
+  .empty-state h2 { font-size: 20px; }
+  .empty-state p { margin: 12px 0 18px; color: var(--muted); font-size: 16px; }
+  .reset-filters { padding: 10px 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+  @media (max-width: 600px) { .search-box { padding: 16px; } .input-row { gap: 8px; } }
+</style>

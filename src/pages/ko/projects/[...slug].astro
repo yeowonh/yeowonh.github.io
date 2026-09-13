@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Icon from '../../../components/Icon.astro';
+import DataKnowledgeShowcase from '../../../components/DataKnowledgeShowcase.astro';
 import ProjectImpact from '../../../components/ProjectImpact.astro';
 import { projectImpacts } from '../../../data/projectImpacts';
 
@@ -58,6 +59,8 @@ const impact = projectImpacts.ko[entry.id];
   </dl>
 
   {impact && <ProjectImpact impact={impact} id="impact-snapshot-title" locale="ko" />}
+
+  {entry.id === 'enterprise-data-intelligence' && <DataKnowledgeShowcase locale="ko" />}
 
   <div class="content"><Content /></div>
 
