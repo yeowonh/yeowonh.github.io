@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import ResumeProjectLinks from '../../components/ResumeProjectLinks.astro';
 import HighlightText from '../../components/HighlightText.astro';
 import { siteKo as site } from '../../data/site';
 import {
@@ -37,6 +38,7 @@ const training = experience.filter((item) => item.section === 'training');
             {job.highlights.length > 0 && (
               <ul>{job.highlights.map((highlight) => <li><HighlightText text={highlight} /></li>)}</ul>
             )}
+            <ResumeProjectLinks projects={job.projects} locale="ko" />
             {job.stack && job.stack.length > 0 && <p class="tags">{job.stack.join(' · ')}</p>}
           </li>
         ))
@@ -65,6 +67,7 @@ const training = experience.filter((item) => item.section === 'training');
                 {item.highlights.length > 0 && (
                   <ul>{item.highlights.map((highlight) => <li><HighlightText text={highlight} /></li>)}</ul>
                 )}
+                <ResumeProjectLinks projects={item.projects} locale="ko" />
                 {item.stack && item.stack.length > 0 && <p class="tags">{item.stack.join(' · ')}</p>}
               </li>
             ))
@@ -110,6 +113,7 @@ const training = experience.filter((item) => item.section === 'training');
               </h4>
               <span class="when">{publication.venue} · {publication.date}</span>
               {publication.note && <p>{publication.note}</p>}
+              <ResumeProjectLinks projects={publication.projects} locale="ko" />
             </li>
           ))}
         </ol>
@@ -130,6 +134,7 @@ const training = experience.filter((item) => item.section === 'training');
               <h4>{award.title}</h4>
               <span class="when">{award.org} · {award.date}</span>
               {award.note && <p>{award.note}</p>}
+              <ResumeProjectLinks projects={award.projects} locale="ko" />
             </li>
           ))}
         </ol>

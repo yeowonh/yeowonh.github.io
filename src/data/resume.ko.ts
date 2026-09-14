@@ -27,6 +27,7 @@ export const experience: ExperienceItem[] = [
       '**사용자 피드백과 반복되는 답변 공백을 제품 개선으로 연결했습니다.** 자동 후속 질문, 인앱 피드백, 격주 사용자 인터뷰를 바탕으로 멀티턴 대화, 이미지 입력, 답변 편집, 비개발자용 인터페이스를 반영했습니다.',
     ],
     stack: ['Python', 'SQL', 'LLM', 'MCP', 'ETL'],
+    projects: ['enterprise-data-intelligence'],
   },
   {
     role: 'AI Research Engineer',
@@ -42,6 +43,7 @@ export const experience: ExperienceItem[] = [
       '질의 분해, 근거 검증, 근거가 부족한 질문의 응답 보류 기준을 포함하는 Agentic RAG 설계안을 마련했습니다.',
     ],
     stack: ['Python', 'LLM', 'RAG', 'TableRAG'],
+    projects: ['tablerag'],
   },
   {
     role: 'AI Engineer Intern',
@@ -56,6 +58,7 @@ export const experience: ExperienceItem[] = [
       '한국어 금융 검색을 위한 하드 네거티브 마이닝 실험을 수행하고 결과를 Hugging Face 커뮤니티 아티클로 공개했습니다.',
     ],
     stack: ['PyTorch', 'GraphRAG', 'Neo4j', 'Embeddings', 'RAG'],
+    projects: ['shinhan-graphrag', 'twice-korfinmteb', 'nmixx'],
   },
   {
     role: 'NLP Engineering Trainee',
@@ -70,6 +73,7 @@ export const experience: ExperienceItem[] = [
       '개인화 일상 대화 챗봇 My Bestie를 팀 프로젝트에서 공개 전시와 배포까지 발전시켰습니다.',
     ],
     stack: ['NLP', 'Python', 'PyTorch'],
+    projects: ['my-bestie'],
   },
 ];
 
@@ -92,6 +96,7 @@ export const publications: PublicationItem[] = [
     date: '2025년',
     note: '한국어 금융 임베딩 모델과 고품질 의미 유사도 벤치마크 KorFinSTS를 함께 제안하고 학습 데이터와 코드를 공개했습니다.',
     href: 'https://arxiv.org/abs/2507.09601',
+    projects: ['nmixx'],
   },
   {
     title:
@@ -100,6 +105,7 @@ export const publications: PublicationItem[] = [
     date: '2025년 3월',
     note: '제1저자. 번역 벤치마크가 놓치는 언어·문화적 맥락을 평가하기 위해 공개 데이터셋과 금융 보고서, 뉴스, DART 공시로 KorFinMTEB를 구축했습니다.',
     href: 'https://arxiv.org/abs/2502.07131',
+    projects: ['twice-korfinmteb'],
   },
   {
     title: 'Exploring Hard Negative Mining with NV-Retriever in Korean Financial Text',
@@ -111,24 +117,28 @@ export const publications: PublicationItem[] = [
 
 export const awards: AwardItem[] = [
   {
+    projects: ['helloworld-aicc'],
     title: '브라이언임팩트재단 Side Impact 2024 Spark Track 후원 선정',
     org: '브라이언임팩트재단',
     date: '2024년 10월 ~ 2025년 2월',
     note: 'Hello World가 공익성과 구현 완성도를 인정받아 선정되었습니다. 상담 데이터 수집과 정제, MongoDB 적재, LangChain 채팅 에이전트 구축 등 검색 챗봇 전반을 담당했습니다.',
   },
   {
+    projects: ['dialogue-summarization'],
     title: '일상 대화 요약 경진대회 본선 5위',
     org: '국립국어원',
     date: '2024년 8월',
     note: '다자간 대화 속 여러 주제를 식별하고 각각 요약하는 과제였습니다. EDA와 오류 분석으로 전처리 및 프롬프트 방향을 정하고 양자화, 학습, 하이퍼파라미터 튜닝을 담당했습니다.',
   },
   {
+    projects: ['helloworld-aicc'],
     title: 'SeSAC 해커톤 2024 장려상',
     org: '서울경제진흥원',
     date: '2024년 8월',
     note: '지원센터 인력 감소로 도움을 받기 어려운 이주노동자를 위한 AI 컨택센터 Hello World로 수상했습니다.',
   },
   {
+    projects: ['sejongmate'],
     title: '제15회 창의설계경진대회 우수상, 2위',
     org: 'Sejong University',
     date: '2023년 6월',

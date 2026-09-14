@@ -11,6 +11,7 @@
  */
 
 export type ExperienceItem = {
+  projects?: string[];
   role: string;
   company: string;
   period: string;
@@ -30,6 +31,7 @@ export type EducationItem = {
 };
 
 export type PublicationItem = {
+  projects?: string[];
   title: string;
   venue: string;
   date: string;
@@ -38,6 +40,7 @@ export type PublicationItem = {
 };
 
 export type AwardItem = {
+  projects?: string[];
   title: string;
   org: string;
   date: string;
@@ -71,6 +74,7 @@ export const experience: ExperienceItem[] = [
       '**Turned feedback and observed answer gaps into product improvements.** Automated follow-ups, in-app feedback, and biweekly interviews informed multi-turn conversation, image input, answer editing, and a non-developer interface.',
     ],
     stack: ['Python', 'SQL', 'LLM', 'MCP', 'ETL'],
+    projects: ['enterprise-data-intelligence'],
   },
   {
     role: 'AI Research Engineer',
@@ -86,6 +90,7 @@ export const experience: ExperienceItem[] = [
       'Designed an evidence-oriented Agentic RAG architecture with query decomposition, evidence checks, and abstention guidance for unsupported questions.',
     ],
     stack: ['Python', 'LLM', 'RAG', 'TableRAG'],
+    projects: ['tablerag'],
   },
   {
     role: 'AI Engineer Intern',
@@ -101,6 +106,7 @@ export const experience: ExperienceItem[] = [
       'Conducted hard-negative mining experiments for Korean financial retrieval and published the findings as a Hugging Face community article.',
     ],
     stack: ['PyTorch', 'GraphRAG', 'Neo4j', 'Embeddings', 'RAG'],
+    projects: ['shinhan-graphrag', 'twice-korfinmteb', 'nmixx'],
   },
   {
     role: 'NLP Engineering Trainee',
@@ -116,6 +122,7 @@ export const experience: ExperienceItem[] = [
       'Took My Bestie, a personalized everyday-conversation chatbot, from team project to public exhibition and deployment.',
     ],
     stack: ['NLP', 'Python', 'PyTorch'],
+    projects: ['my-bestie'],
   },
 ];
 
@@ -138,6 +145,7 @@ export const publications: PublicationItem[] = [
     date: '2025',
     note: 'Co-developed a Korean finance embedding model and paired it with KorFinSTS, a high-quality semantic similarity benchmark; released both with the training data and code.',
     href: 'https://arxiv.org/abs/2507.09601',
+    projects: ['nmixx'],
   },
   {
     title:
@@ -146,6 +154,7 @@ export const publications: PublicationItem[] = [
     date: 'Mar 2025',
     note: 'First author. Introduces KorFinMTEB, built from public datasets plus financial reports, news, and DART filings, because translated benchmarks miss the linguistic and cultural nuance of the domain.',
     href: 'https://arxiv.org/abs/2502.07131',
+    projects: ['twice-korfinmteb'],
   },
   {
     title: 'Exploring Hard Negative Mining with NV-Retriever in Korean Financial Text',
@@ -157,24 +166,28 @@ export const publications: PublicationItem[] = [
 
 export const awards: AwardItem[] = [
   {
+    projects: ['helloworld-aicc'],
     title: "Selected for Brian Impact Foundation's Side Impact 2024 Spark Track",
     org: 'Brian Impact Foundation',
     date: 'Oct 2024 to Feb 2025',
     note: 'Hello World was selected for its public-interest value and the completeness of its implementation. I owned the RAG chatbot: collecting and cleaning consultation data, loading it into MongoDB, and building the chat agent with LangChain.',
   },
   {
+    projects: ['dialogue-summarization'],
     title: 'Finalist, 5th Place, Everyday Dialogue Summarization Challenge',
     org: 'National Institute of Korean Language',
     date: 'Aug 2024',
     note: 'Identified multiple topics within a multi-party conversation and summarized each one. I led EDA and error analysis to guide preprocessing and prompt design, then handled quantization, training, and hyperparameter tuning.',
   },
   {
+    projects: ['helloworld-aicc'],
     title: 'Encouragement Award, SeSAC Hackathon 2024',
     org: 'Seoul Business Agency',
     date: 'Aug 2024',
     note: 'Recognized Hello World, an AI-powered contact center for migrant workers facing reduced access to support-center staff.',
   },
   {
+    projects: ['sejongmate'],
     title: 'Excellence Award (2nd Place), 15th Creative Design Competition',
     org: 'Sejong University',
     date: 'Jun 2023',
