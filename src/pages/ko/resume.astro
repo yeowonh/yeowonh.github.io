@@ -90,6 +90,7 @@ const training = experience.filter((item) => item.section === 'training');
             <span class="when">{edu.period}</span>
             <p>{edu.degree}</p>
             {edu.notes && edu.notes.length > 0 && <ul>{edu.notes.map((note) => <li>{note}</li>)}</ul>}
+            <ResumeProjectLinks projects={edu.projects} locale="ko" />
           </li>
         ))
       }

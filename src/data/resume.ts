@@ -24,6 +24,7 @@ export type ExperienceItem = {
 };
 
 export type EducationItem = {
+  projects?: string[];
   school: string;
   degree: string;
   period: string;
@@ -129,6 +130,7 @@ export const experience: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     school: 'Sejong University',
+    projects: ['sejongmate'],
     degree: 'B.E. in Data Science',
     period: 'Mar 2019 to Aug 2024',
     notes: [

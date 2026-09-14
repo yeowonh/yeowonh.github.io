@@ -80,6 +80,7 @@ export const experience: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     school: 'Sejong University',
+    projects: ['sejongmate'],
     degree: '데이터사이언스학과 공학사',
     period: '2019년 3월 ~ 2024년 8월',
     notes: [
