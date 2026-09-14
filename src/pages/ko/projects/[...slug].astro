@@ -24,7 +24,7 @@ const impact = projectImpacts.ko[entry.id];
     <h2 class="project-kicker" id="project-overview-title">프로젝트 개요</h2>
     <p class="project-summary">{summary}</p>
     {
-      entry.data.cover && (
+      entry.data.cover && entry.id !== 'enterprise-data-intelligence' && (
         <Image
           class="project-overview-cover"
           src={entry.data.cover}
@@ -34,6 +34,8 @@ const impact = projectImpacts.ko[entry.id];
       )
     }
   </section>
+
+  {entry.id === 'enterprise-data-intelligence' && <DataKnowledgeShowcase locale="ko" />}
 
   <dl class="detail-meta">
     <div><dt>분야</dt><dd>{category}</dd></div>
@@ -59,8 +61,6 @@ const impact = projectImpacts.ko[entry.id];
   </dl>
 
   {impact && <ProjectImpact impact={impact} id="impact-snapshot-title" locale="ko" />}
-
-  {entry.id === 'enterprise-data-intelligence' && <DataKnowledgeShowcase locale="ko" />}
 
   <div class="content"><Content /></div>
 

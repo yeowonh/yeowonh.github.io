@@ -6,8 +6,8 @@ period: '2026년 1월 ~ 현재'
 role: 'Analytics Engineer · 제품, RAG, 평가'
 organization: 'Kakao Mobility'
 stack: ['Python', 'LangGraph', 'FastAPI', 'Next.js', 'BigQuery', 'Airflow', 'MCP', 'Langfuse']
-cover: '../../assets/projects/enterprise-data-intelligence.png'
-coverAlt: '쿼리, 카탈로그, 리니지, 품질 화면을 담은 보안 친화적인 엔터프라이즈 데이터 어시스턴트 인터페이스'
+cover: '../../assets/projects/enterprise-data-chat-en.png'
+coverAlt: '실제 UI를 참고해 영문 메뉴, 대화 내역, 질문 예시와 입력창을 재구성한 쿼리챗 목업'
 tint: tint-1
 mark: DI
 featured: true

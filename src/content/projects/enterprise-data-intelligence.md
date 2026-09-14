@@ -6,8 +6,8 @@ period: 'Jan 2026 to Present'
 role: 'Analytics Engineer · Product, RAG, evaluation'
 organization: 'Kakao Mobility'
 stack: ['Python', 'LangGraph', 'FastAPI', 'Next.js', 'BigQuery', 'Airflow', 'MCP', 'Langfuse']
-cover: '../../assets/projects/enterprise-data-intelligence.png'
-coverAlt: 'Privacy-safe enterprise data assistant interface with query, catalog, lineage, and quality views'
+cover: '../../assets/projects/enterprise-data-chat-en.png'
+coverAlt: 'Query Chat mockup based on the product UI, with English navigation, conversation history, example questions, and composer'
 tint: tint-1
 mark: DI
 featured: true

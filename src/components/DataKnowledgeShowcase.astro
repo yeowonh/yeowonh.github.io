@@ -1,201 +1,56 @@
 ---
+import { Image } from 'astro:assets';
+import chatMockup from '../assets/projects/enterprise-data-chat-en.png';
+import catalogMockup from '../assets/projects/enterprise-data-catalog-en.png';
+
 interface Props { locale?: 'en' | 'ko' }
 const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
-const copy = ko ? {
-  title: '비즈니스 맥락을 탐색하는 웹 UI',
-  intro: '데이터의 흐름과 업무의 의미를 함께 확인합니다. 아래 노드와 용어를 선택해 예시를 살펴보세요.',
-  note: 'MobData의 리니지·용어 사전·테이블 상세 구조를 바탕으로 재구성한 인터랙티브 예시입니다. 실제 운영 화면이나 사내 데이터가 아닙니다.',
-  lineage: '이 숫자는 어디서 왔을까?', lineageDesc: '원천 → 분석용 마트 → 지표의 흐름을 따라가며 선택한 테이블의 역할과 가공 기준을 확인합니다.',
-  ontology: '같은 단어를 같은 의미로 쓰고 있을까?', ontologyDesc: '비즈니스 용어의 정의·별칭을 테이블과 컬럼의 맥락으로 연결해, 업무 언어로 데이터를 이해합니다.',
-  select: '테이블을 선택해 맥락 확인', glossary: '서비스 용어 사전', definition: '비즈니스 정의', rule: '해석할 때 필요한 기준', related: '연결된 데이터', alias: '별칭', source: '지식의 근거',
-  flow: ['전문가의 경험', '확인 질문·지식 후보', '검수·반영', '검색·답변·평가에 재사용'],
-  flowTitle: '암묵지가 조직의 지식이 되는 과정',
-} : {
-  title: 'A web UI for business context',
-  intro: 'Explore how data flows and what it means. Select a table or a business term in the examples below.',
-  note: 'Interactive examples reconstructed from MobData’s lineage, glossary, and table-detail patterns. These are illustrative interfaces with synthetic data, not production screenshots.',
-  lineage: 'Where did this number come from?', lineageDesc: 'Follow source → mart → KPI to inspect the purpose and transformation context of each table.',
-  ontology: 'Do we mean the same thing?', ontologyDesc: 'Connect definitions and aliases to table and column context, making data understandable in the language of the business.',
-  select: 'Select a table to inspect its context', glossary: 'Service glossary', definition: 'Business definition', rule: 'Interpretation rule', related: 'Connected data', alias: 'Aliases', source: 'Knowledge source',
-  flow: ['Expert experience', 'Questions & candidates', 'Review & apply', 'Reuse in retrieval & evaluation'],
-  flowTitle: 'From tacit knowledge to shared context',
-};
-const tables = [
-  { id: 'source', layer: 'SOURCE', name: 'transaction_events', label: ko ? '거래 상태 이력' : 'Transaction events',
-    description: ko ? '거래의 상태가 바뀔 때마다 쌓이는 원천 이벤트입니다.' : 'Source events recorded each time a transaction changes state.',
-    rule: ko ? '한 거래에 여러 이벤트가 있으므로 행 수를 거래 수로 해석하지 않습니다.' : 'One transaction can have several events. Row count is not transaction count.',
-    evidence: ko ? '예시 · 원천 스키마 설명' : 'Example · source schema documentation', relation: 'transaction_events → mart_transactions' },
-  { id: 'mart', layer: 'MART', name: 'mart_transactions', label: ko ? '거래 단위 분석 마트' : 'Transaction-level mart',
-    description: ko ? '거래별 최신 상태를 정리한 분석용 데이터입니다.' : 'An analysis table with the latest state of each transaction.',
-    rule: ko ? '거래 식별자로 중복을 제거하고, 완료 여부는 업무 정의에 따라 판별합니다.' : 'Deduplicate by transaction ID and interpret completion using the business definition.',
-    evidence: ko ? '예시 · 변환 SQL + 테이블 문서' : 'Example · transformation SQL + table documentation', relation: 'transaction_events → mart_transactions → kpi_daily' },
-  { id: 'kpi', layer: 'KPI', name: 'kpi_daily', label: ko ? '일별 완료 거래 지표' : 'Daily completion metric',
-    description: ko ? '완료 거래를 업무 기준일별로 집계한 지표입니다.' : 'Completed transactions aggregated by business date.',
-    rule: ko ? '취소 거래를 제외하고, 완료 시각의 업무 시간대를 기준으로 일자를 구분합니다.' : 'Exclude canceled transactions and group completion timestamps by the business time zone.',
-    evidence: ko ? '예시 · 지표 정의 + 집계 SQL' : 'Example · metric definition + aggregation SQL', relation: 'mart_transactions → kpi_daily' },
-];
-const terms = ko ? [
-  { id: 'completed', name: '완료 거래', aliases: '완료 건 · 성사 거래', definition: '서비스 제공이 완료된 거래. 요청이나 결제 시도와 구분합니다.', rule: '취소 거래는 제외합니다. 집계 전 상태 코드의 업무 의미를 확인합니다.', related: 'mart_transactions.status → kpi_daily.completed_count', evidence: '예시 · 전문가 확인 답변 + 서비스 가이드' },
-  { id: 'date', name: '업무 기준일', aliases: '집계일 · 영업일', definition: '지표를 집계할 때 사용하는 업무 시간대의 날짜입니다.', rule: '이 예시에서는 완료 시각을 기준으로 합니다. 요청일·적재일과 구분합니다.', related: 'mart_transactions.completed_at → kpi_daily.business_date', evidence: '예시 · 지표 정의 + 컬럼 설명' },
-] : [
-  { id: 'completed', name: 'Completed transaction', aliases: 'Completion · fulfilled transaction', definition: 'A transaction whose service has been fulfilled, distinct from a request or payment attempt.', rule: 'Exclude canceled transactions. Check the business meaning of status codes before counting.', related: 'mart_transactions.status → kpi_daily.completed_count', evidence: 'Example · expert clarification + service guideline' },
-  { id: 'date', name: 'Business date', aliases: 'Reporting date · operating day', definition: 'The date in the business time zone used to aggregate a metric.', rule: 'This example uses completion time. Distinguish it from request time and ingestion time.', related: 'mart_transactions.completed_at → kpi_daily.business_date', evidence: 'Example · metric definition + column documentation' },
+const screens = [
+  {
+    image: chatMockup,
+    title: ko ? '채팅 · 업무 맥락을 이해하는 데이터 어시스턴트' : 'Chat · a data assistant with business context',
+    label: '01 / CHAT',
+    description: ko ? '자연어 질문에서 데이터 탐색과 분석으로 이어지는 채팅 경험입니다. 비즈니스 정의와 업무 규칙을 답변의 맥락으로 활용합니다.' : 'A chat experience connecting natural-language questions to data discovery and analysis, using business definitions and rules as answer context.',
+    alt: ko ? '실제 쿼리챗 UI 코드를 참고한 목업. 영문 메뉴, 대화 내역, 권한·데이터 기준 설정, 사용 팁, 질문 예시와 입력창' : 'Mockup based on the Query Chat UI code, with English navigation, conversation history, permission and data-basis controls, usage tips, sample prompts, and composer',
+  },
+  {
+    image: catalogMockup,
+    title: ko ? '카탈로그 · 리니지와 비즈니스 의미를 한곳에서' : 'Catalog · lineage and business meaning in one place',
+    label: '02 / DATA CATALOG',
+    description: ko ? '서비스별 테이블을 탐색하고, 리니지·테이블 상세·온톨로지와 용어 사전으로 데이터의 출처와 해석 기준을 확인합니다.' : 'Browse service-level tables and inspect data origins and interpretation rules through lineage, table details, ontology, and the business glossary.',
+    alt: ko ? '실제 카탈로그 UI 코드를 참고한 목업. 밝은 테이블 탐색 사이드바, 테이블 정보·데이터 흐름 탭, 리니지 그래프와 우측 선택 노드의 원천·파생 관계' : 'Mockup based on the catalog UI code, with a light table sidebar, table-detail and data-flow tabs, lineage graph, and a right inspector showing upstream and downstream relationships',
+  },
 ];
 ---
 
-<data-knowledge-showcase>
-  <section class="knowledge-showcase" aria-labelledby="knowledge-ui-title">
-    <header class="showcase-heading">
-      <p class="eyebrow">BUSINESS KNOWLEDGE → DATA CONTEXT</p>
-      <h2 id="knowledge-ui-title">{copy.title}</h2>
-      <p>{copy.intro}</p>
-    </header>
-    <div class="knowledge-flow">
-      <h3>{copy.flowTitle}</h3>
-      <ol>{copy.flow.map((step, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
-    </div>
-    <p class="example-note">{copy.note}</p>
-
+<section class="product-screens" aria-label={ko ? '채팅과 카탈로그 제품 목업' : 'Chat and catalog product mockups'}>
+  <p class="mockup-note">{ko ? '실제 UI 코드를 참고해 화면 배치를 재구성하고 내부 문구를 영어로 옮긴 목업입니다. 대화·테이블 정보는 예시이며 실제 운영 화면 캡처가 아닙니다. 이미지를 누르면 크게 볼 수 있습니다.' : 'Mockups based on the actual UI layout, with English labels and sample conversations and tables. These are not production screenshots. Select an image to view it at full size.'}</p>
+  {screens.map(screen => (
     <figure>
-      <figcaption><span class="eyebrow">01 / LINEAGE EXPLORER</span><h3>{copy.lineage}</h3><p>{copy.lineageDesc}</p></figcaption>
-      <div class="app-window" data-explorer>
-        <div class="app-bar"><strong>Data catalog</strong><span>Demo / Commerce</span><span class="badge">Lineage</span></div>
-        <div class="graph-canvas">
-          <p class="canvas-hint">{copy.select}</p>
-          <div class="node-flow" role="group" aria-label={ko ? '리니지 테이블 선택' : 'Lineage table selection'}>
-            {tables.map((table, i) => <>
-              {i > 0 && <span class="connector" aria-hidden="true">→</span>}
-              <button type="button" class:list={['graph-node', table.id]} data-select={table.id} aria-pressed={table.id === 'mart'} aria-controls={`table-${table.id}`}>
-                <span class="layer">{table.layer}</span><strong>{table.name}</strong><small>{table.label}</small>
-              </button>
-            </>)}
-          </div>
-        </div>
-        <div class="inspector" aria-live="polite">
-          {tables.map(table => <div id={`table-${table.id}`} data-detail={table.id} hidden={table.id !== 'mart'}>
-            <div class="detail-heading"><h4>{table.name}</h4><span class="badge">{table.layer}</span></div>
-            <p>{table.description}</p>
-            <div class="context-rule"><strong>{copy.rule}</strong><p>{table.rule}</p></div>
-            <p class="data-reference">{table.relation}</p>
-            <p class="evidence">{copy.source} · {table.evidence}</p>
-          </div>)}
-        </div>
-      </div>
+      <figcaption>
+        <p class="screen-label">{screen.label}</p>
+        <h2>{screen.title}</h2>
+        <p class="screen-description">{screen.description}</p>
+      </figcaption>
+      <a class="screen-image" href={screen.image.src} target="_blank" rel="noopener" aria-label={`${screen.title} — ${ko ? '원본 크기로 보기 (새 탭)' : 'view full size (new tab)'}`}>
+        <Image src={screen.image} alt={screen.alt} width={1536} sizes="(max-width: 600px) 100vw, 960px" />
+      </a>
     </figure>
-
-    <figure>
-      <figcaption><span class="eyebrow">02 / ONTOLOGY & GLOSSARY</span><h3>{copy.ontology}</h3><p>{copy.ontologyDesc}</p></figcaption>
-      <div class="app-window" data-explorer>
-        <div class="app-bar"><strong>Business context</strong><span>Demo / Commerce</span><span class="badge">Glossary</span></div>
-        <div class="glossary-layout">
-          <div class="term-list" role="group" aria-label={copy.glossary}>
-            <p class="list-label">{copy.glossary}</p>
-            {terms.map((term, i) => <button type="button" data-select={term.id} aria-pressed={i === 0} aria-controls={`term-${term.id}`}><strong>{term.name}</strong><small>{term.aliases}</small></button>)}
-          </div>
-          <div class="term-detail" aria-live="polite">
-            {terms.map((term, i) => <div id={`term-${term.id}`} data-detail={term.id} hidden={i !== 0}>
-              <h4>{term.name}</h4>
-              <p class="aliases">{copy.alias} · {term.aliases}</p>
-              <dl>
-                <dt>{copy.definition}</dt><dd>{term.definition}</dd>
-                <dt>{copy.rule}</dt><dd>{term.rule}</dd>
-                <dt>{copy.related}</dt><dd class="data-reference">{term.related}</dd>
-              </dl>
-              <p class="evidence">{copy.source} · {term.evidence}</p>
-            </div>)}
-          </div>
-        </div>
-      </div>
-    </figure>
-  </section>
-</data-knowledge-showcase>
-
-<script>
-  class DataKnowledgeShowcase extends HTMLElement {
-    connectedCallback() {
-      this.querySelectorAll<HTMLElement>('[data-explorer]').forEach(explorer => {
-        explorer.querySelectorAll<HTMLButtonElement>('[data-select]').forEach(button => {
-          button.onclick = () => {
-            explorer.querySelectorAll<HTMLButtonElement>('[data-select]').forEach(item => {
-              item.setAttribute('aria-pressed', String(item === button));
-            });
-            explorer.querySelectorAll<HTMLElement>('[data-detail]').forEach(detail => {
-              detail.hidden = detail.dataset.detail !== button.dataset.select;
-            });
-          };
-        });
-      });
-    }
-  }
-  if (!customElements.get('data-knowledge-showcase')) customElements.define('data-knowledge-showcase', DataKnowledgeShowcase);
-</script>
+  ))}
+</section>
 
 <style>
-  data-knowledge-showcase { display: block; min-width: 0; }
-  .knowledge-showcase { margin: 38px 0; }
-  .showcase-heading h2 { font-size: 24px; margin: 8px 0 12px; }
-  .showcase-heading > p:last-child, figcaption > p { color: var(--ink-2); font-size: 14px; line-height: 1.8; }
-  .eyebrow { color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .1em; }
-  .knowledge-flow { border-block: 1px solid var(--border); margin: 24px 0 18px; padding: 20px 0; }
-  .knowledge-flow h3 { font-size: 13px; margin-bottom: 15px; }
-  .knowledge-flow ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .knowledge-flow li { font-size: 12px; line-height: 1.6; }
-  .knowledge-flow li span { display: block; font-size: 11px; color: var(--accent); margin-bottom: 5px; }
-  .example-note { color: var(--muted); font-size: 12px; line-height: 1.8; }
-  figure { margin: 28px 0 0; }
+  .product-screens { margin: 28px 0 34px; }
+  .mockup-note { font-size: 13px; color: var(--muted); line-height: 1.8; }
+  figure { margin: 24px 0 0; }
+  figure + figure { margin-top: 32px; }
   figcaption { margin-bottom: 14px; }
-  figcaption h3 { font-size: 19px; margin: 7px 0 8px; }
-  .app-window { overflow: hidden; border: 1px solid #d5dce5; border-radius: 12px; background: #fff; color: #243247; box-shadow: 0 8px 24px #23324b0a; }
-  .app-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 13px 18px; border-bottom: 1px solid #dfe5ec; font-size: 11px; }
-  .app-bar > span:not(.badge) { color: #657186; }
-  .app-bar .badge { margin-left: auto; }
-  .badge { border: 1px solid #dce2ed; background: #f5f7fb; border-radius: 5px; padding: 2px 7px; font-size: 10px; }
-  .graph-canvas { background: radial-gradient(#d5dde8 .8px, transparent .8px) 0 0 / 16px 16px, #f8fafc; padding: 18px 20px 28px; }
-  .canvas-hint { color: #657186; font-size: 11px; margin-bottom: 22px; }
-  .node-flow { display: flex; align-items: center; }
-  button { font-family: inherit; cursor: pointer; color: inherit; text-align: left; }
-  .graph-node { flex: 1; min-width: 0; background: #fff; border: 1px solid #c9d4e3; border-top: 3px solid #227948; border-radius: 8px; padding: 13px 10px; }
-  .graph-node.mart { border-top-color: #6366f1; }
-  .graph-node.kpi { border-top-color: #b87509; }
-  .graph-node[aria-pressed='true'] { outline: 2px solid #6366f1; outline-offset: 3px; }
-  .graph-node strong { display: block; font-family: ui-monospace, monospace; font-size: 11px; overflow-wrap: anywhere; margin: 7px 0 4px; }
-  .graph-node small { display: block; color: #536177; font-size: 10px; }
-  .layer { font-size: 9px; letter-spacing: .08em; font-weight: 700; }
-  .connector { flex: 0 0 26px; text-align: center; color: #75849a; }
-  .inspector { padding: 18px 20px; border-top: 1px solid #dfe5ec; font-size: 12px; }
-  .detail-heading { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-  h4 { font-size: 14px; overflow-wrap: anywhere; }
-  .context-rule { border-left: 3px solid #818cf8; background: #f4f5ff; padding: 10px 12px; margin: 13px 0; }
-  .context-rule strong { display: block; color: #444b99; font-size: 11px; margin-bottom: 4px; }
-  .data-reference { font-family: ui-monospace, monospace; overflow-wrap: anywhere; font-size: 11px; line-height: 1.9; }
-  .evidence { border-top: 1px solid #e6eaf0; padding-top: 10px; margin-top: 12px; color: #657186; font-size: 10px; }
-  .glossary-layout { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); }
-  .term-list { border-right: 1px solid #dfe5ec; padding: 18px 12px; background: #f8fafc; }
-  .list-label { color: #657186; font-size: 10px; margin: 0 8px 12px; }
-  .term-list button { display: block; width: 100%; border: 1px solid transparent; background: transparent; border-radius: 7px; padding: 10px; margin-bottom: 6px; }
-  .term-list button[aria-pressed='true'] { border-color: #c7cff5; background: #edf0ff; color: #344aad; }
-  .term-list strong { display: block; font-size: 12px; }
-  .term-list small { display: block; font-size: 10px; color: #657186; margin-top: 4px; }
-  .term-detail { padding: 20px; font-size: 12px; }
-  .aliases { font-size: 10px; color: #657186; margin-top: 6px; }
-  dl { margin: 18px 0 0; }
-  dt { font-size: 10px; font-weight: 600; color: #536177; margin: 14px 0 4px; }
-  dd { margin: 0; line-height: 1.8; }
-  button:hover { box-shadow: 0 2px 9px #23324b15; }
-  button:focus-visible { outline: 3px solid #344aad; outline-offset: 3px; }
-  @media (max-width: 600px) {
-    .knowledge-flow ol { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .node-flow { flex-direction: column; align-items: stretch; }
-    .graph-node { width: 100%; padding: 12px 14px; }
-    .graph-node strong { font-size: 12px; }
-    .connector { transform: rotate(90deg); line-height: 26px; }
-    .glossary-layout { grid-template-columns: 1fr; }
-    .term-list { border-right: 0; border-bottom: 1px solid #dfe5ec; }
-    .showcase-heading h2 { font-size: 21px; }
-  }
-  @media print {
-    [data-detail][hidden] { display: block; margin-top: 20px; }
-    .app-window { box-shadow: none; }
-  }
+  .screen-label { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .08em; }
+  h2 { font-size: 20px; line-height: 1.5; margin: 6px 0 8px; }
+  .screen-description { color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+  .screen-image { display: block; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft); cursor: zoom-in; }
+  .screen-image img { display: block; width: 100%; height: auto; }
+  .screen-image:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 600px) { h2 { font-size: 18px; } .screen-image { border-radius: 8px; } }
 </style>
