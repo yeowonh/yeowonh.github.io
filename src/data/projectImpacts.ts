@@ -25,9 +25,39 @@ type Locale = 'en' | 'ko';
 export const projectImpacts: Record<Locale, Record<string, ProjectImpact>> = {
   en: {
     'enterprise-data-intelligence': {
-      eyebrow: 'Enterprise data management',
-      title: 'How one analysis informs the next',
+      eyebrow: 'Self-service analytics performance',
+      title: 'March vs. August 2026 (partial month)',
       items: [
+        {
+          kind: 'comparison',
+          label: 'Monthly active users',
+          value: '6.3×',
+          caption: 'August users to date compared with the full month of March.',
+          bars: [
+            { label: 'March', amount: 1, display: '1×' },
+            { label: 'Aug MTD', amount: 6.3, display: '6.3×' },
+          ],
+        },
+        {
+          kind: 'comparison',
+          label: 'Average response time',
+          value: '81% lower',
+          caption: 'Average wait time dropped to 19% of the March baseline.',
+          bars: [
+            { label: 'March', amount: 1, display: '100%' },
+            { label: 'Aug MTD', amount: 0.19, display: '19%' },
+          ],
+        },
+        {
+          kind: 'comparison',
+          label: 'P90 response time',
+          value: '82% lower',
+          caption: 'Time taken to respond to 90% of requests.',
+          bars: [
+            { label: 'March', amount: 1, display: '100%' },
+            { label: 'Aug MTD', amount: 0.18, display: '18%' },
+          ],
+        },
         {
           kind: 'flow',
           label: 'Definition',
@@ -287,9 +317,39 @@ export const projectImpacts: Record<Locale, Record<string, ProjectImpact>> = {
   },
   ko: {
     'enterprise-data-intelligence': {
-      eyebrow: '전사 데이터 자산화',
-      title: '분석에서 확인한 지식이 다음 분석에 쓰이기까지',
+      eyebrow: '셀프서비스 분석 플랫폼 성과',
+      title: '2026년 3월 대비 8월 중간 집계',
       items: [
+        {
+          kind: 'comparison',
+          label: '월간 활성 사용자 (MAU)',
+          value: '약 6.3배',
+          caption: '8월 중간 집계만으로 3월 전체 MAU의 약 6.3배에 도달했습니다.',
+          bars: [
+            { label: '3월', amount: 1, display: '1×' },
+            { label: '8월 중간 집계', amount: 6.3, display: '6.3×' },
+          ],
+        },
+        {
+          kind: 'comparison',
+          label: '평균 응답 시간',
+          value: '81% 단축',
+          caption: '평균 대기 시간이 3월의 약 19%로 줄었습니다.',
+          bars: [
+            { label: '3월', amount: 1, display: '100%' },
+            { label: '8월 중간 집계', amount: 0.19, display: '19%' },
+          ],
+        },
+        {
+          kind: 'comparison',
+          label: 'P90 응답 시간',
+          value: '82% 단축',
+          caption: '전체 요청의 90%가 응답을 받기까지 걸린 시간입니다.',
+          bars: [
+            { label: '3월', amount: 1, display: '100%' },
+            { label: '8월 중간 집계', amount: 0.18, display: '18%' },
+          ],
+        },
         {
           kind: 'flow',
           label: '정의',
