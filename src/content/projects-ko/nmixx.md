@@ -1,6 +1,6 @@
 ---
 title: 'NMIXX: 한국어 금융 임베딩'
-summary: 18.8K개 학습 트리플릿과 1,921쌍 벤치마크를 기반으로 한국어 금융 임베딩 모델을 공동 개발해 KorFinSTS Spearman 상관계수를 +0.22 개선했습니다.
+summary: 한국어 금융 임베딩 모델을 공동 개발해 KorFinSTS에서 Spearman 상관계수를 0.22 높였습니다. 이 연구는 ACM SAC 2027 포스터 발표로 채택됐습니다.
 category: NLP Research
 period: '2025년'
 role: '공동 저자 · 벤치마크 및 모델'
@@ -34,6 +34,7 @@ links:
 
 ## 성과
 
+- **학회 채택 | ACM SAC 2027 AIFT 트랙 포스터 발표**로 선정됐습니다.
 - **모델 품질 | KorFinSTS Spearman 상관계수 +0.22, English FinSTS +0.10 개선.** 도메인 적응
   전 체크포인트 대비 두 평가에서 모두 의미 있는 향상을 확인했습니다. Spearman 상관계수는 모델이
   매긴 문장 유사도 순위가 사람의 유사도 판단과 얼마나 일치하는지 보여주는 지표입니다.

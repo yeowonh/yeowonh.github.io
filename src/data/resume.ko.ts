@@ -54,7 +54,7 @@ export const experience: ExperienceItem[] = [
     summary: 'AI Solutions 부서에서 금융 법률 특화 AI를 개발하고 한국어 금융 텍스트 임베딩 연구를 수행했습니다.',
     highlights: [
       '임직원용 법률 및 규정 QA 에이전트를 단순 검색에서 GraphRAG로 확장해, 조문과 시행령, 규칙 사이의 인용·위임 관계를 따라 답변할 수 있게 했습니다.',
-      '**한국어 금융 임베딩과 벤치마크 연구인 TWICE와 NMIXX를 공동 집필**해 각각 ICLR 2025, CIKM 2025 워크숍에 게재했습니다.',
+      '한국어 금융 임베딩 연구 논문 TWICE(ICLR 2025 워크숍)와 NMIXX를 공동 집필했습니다. **NMIXX는 ACM SAC 2027 AIFT 트랙 포스터 발표로 채택됐습니다.**',
       '한국어 금융 검색을 위한 하드 네거티브 마이닝 실험을 수행하고 결과를 Hugging Face 커뮤니티 아티클로 공개했습니다.',
     ],
     stack: ['PyTorch', 'GraphRAG', 'Neo4j', 'Embeddings', 'RAG'],
@@ -93,9 +93,9 @@ export const education: EducationItem[] = [
 export const publications: PublicationItem[] = [
   {
     title: 'NMIXX: Domain-Adapted Neural Embeddings for Cross-Lingual eXploration of Finance',
-    venue: 'CIKM 2025 Workshop on Advances in Financial AI',
-    date: '2025년',
-    note: '한국어 금융 임베딩 모델과 고품질 의미 유사도 벤치마크 KorFinSTS를 함께 제안하고 학습 데이터와 코드를 공개했습니다.',
+    venue: 'ACM SAC 2027 · AIFT 트랙',
+    date: '2026년 11월 포스터 발표 채택',
+    note: '한국어 금융 임베딩 모델과 의미 유사도 벤치마크 KorFinSTS를 공동 개발했습니다. 이 연구는 CIKM 2025 금융 AI 워크숍에서도 구두 발표로 선정됐습니다.',
     href: 'https://arxiv.org/abs/2507.09601',
     projects: ['nmixx'],
   },

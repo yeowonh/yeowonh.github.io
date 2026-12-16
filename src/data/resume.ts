@@ -103,7 +103,7 @@ export const experience: ExperienceItem[] = [
       'Developed domain-specific AI for financial law and conducted embedding research on Korean financial text in the AI Solutions division.',
     highlights: [
       'Extended an employee-facing legal and regulatory QA agent from flat retrieval to GraphRAG, enabling answers to follow citations and delegation across provisions, enforcement decrees, and rules.',
-      '**Co-authored TWICE (ICLR 2025 Workshop) and NMIXX (CIKM 2025 Workshop)** on Korean financial embeddings and benchmarks.',
+      'Co-authored TWICE (ICLR 2025 Workshop) and **NMIXX, accepted for poster presentation at ACM SAC 2027** (AIFT track).',
       'Conducted hard-negative mining experiments for Korean financial retrieval and published the findings as a Hugging Face community article.',
     ],
     stack: ['PyTorch', 'GraphRAG', 'Neo4j', 'Embeddings', 'RAG'],
@@ -143,9 +143,9 @@ export const education: EducationItem[] = [
 export const publications: PublicationItem[] = [
   {
     title: 'NMIXX: Domain-Adapted Neural Embeddings for Cross-Lingual eXploration of Finance',
-    venue: 'CIKM 2025 Workshop on Advances in Financial AI',
-    date: '2025',
-    note: 'Co-developed a Korean finance embedding model and paired it with KorFinSTS, a high-quality semantic similarity benchmark; released both with the training data and code.',
+    venue: 'ACM SAC 2027 · AIFT track',
+    date: 'Poster accepted Nov 2026',
+    note: 'Co-developed a Korean financial embedding model and the KorFinSTS benchmark. The work was also selected for an oral presentation at the CIKM 2025 Workshop on Advances in Financial AI.',
     href: 'https://arxiv.org/abs/2507.09601',
     projects: ['nmixx'],
   },

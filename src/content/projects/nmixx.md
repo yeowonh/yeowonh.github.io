@@ -1,6 +1,6 @@
 ---
 title: 'NMIXX: Korean Finance Embeddings'
-summary: Co-developed a Korean finance embedding model that improved Spearman correlation by +0.22 on KorFinSTS, supported by 18.8K training triplets and a new 1,921-pair benchmark.
+summary: Co-developed a Korean financial embedding model that raised Spearman correlation by 0.22 on KorFinSTS. NMIXX was accepted for poster presentation at ACM SAC 2027.
 category: NLP Research
 period: '2025'
 role: 'Co-author · Benchmark & model'
@@ -34,6 +34,7 @@ for the domain and a benchmark rigorous enough to measure it.
 
 ## Result
 
+- **Conference acceptance | ACM SAC 2027 selected NMIXX for a poster presentation** in the AIFT track.
 - **Model quality | Improved Spearman correlation by +0.22 on KorFinSTS and +0.10 on English
   FinSTS** over the pre-adaptation checkpoint. Spearman correlation measures agreement between the
   model's similarity ranking and the human similarity labels.
