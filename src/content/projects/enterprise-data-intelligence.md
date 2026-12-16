@@ -1,6 +1,6 @@
 ---
 title: Enterprise Data Catalog & Self-Service Analytics
-summary: Built a company-wide catalog linking metrics to their sources. By the August interim count, the analytics platform had 6.3× as many monthly active users as in March, with an 81% drop in average response time.
+summary: Built a company-wide data catalog. In the 30 days ending Dec 15, active users grew 21% and average response time fell 47% versus the first 30 days of July. In a pilot, adding domain knowledge raised AI answer scores by 76%.
 category: Enterprise AI
 period: 'Jan 2026 to Present'
 role: 'Analytics Engineer · Data modeling, knowledge management, AI evaluation'
@@ -28,10 +28,11 @@ When that choice lives only in an analyst’s memory, the next team has to recon
 
 ## Result
 
-- By the August 2026 interim count, **monthly active users reached 6.3× the March level** and **average response time fell 81%**. **P90 response time fell 82%**, showing that slower requests also improved.
+- **30-day active users grew 21% and average response time fell 47%.** We compared July 1 to 30 with November 16 to December 15, 2026. P90 response time fell 35%.
 
 - **Shared knowledge across teams.** I launched a company-wide catalog where teams can trace a metric to its source and check the reasoning behind earlier analyses.
-- **Improved AI answers.** We compared responses to the same questions with and without reviewed domain knowledge. Practitioners more often preferred the answers that used that knowledge.
+- **AI answer quality scores rose 76%.** In one pilot domain, we evaluated the same questions with and without reviewed knowledge. The figure measures relative improvement in the mean automated rubric score.
+- **Average practitioner ratings rose 19%.** In November 2026, practitioners scored both answers in randomized order. Answers grounded in reviewed knowledge received higher ratings.
 
 ## What I’m working toward
 

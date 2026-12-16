@@ -69,10 +69,10 @@ export const experience: ExperienceItem[] = [
       'Design the company-wide data catalog and work with business teams to turn findings from individual analyses into knowledge other teams and AI assistants can use.',
     highlights: [
       '**Built a shared data catalog.** Worked with domain experts to document metric definitions and exceptions. Modeled relationships between business concepts in an ontology and used data lineage to trace metrics back to their sources.',
-      'By the August 2026 interim count, the self-service platform had **6.3× as many monthly active users as in March**, and **average response time fell 81%**.',
+      '**30-day active users grew 21% and average response time fell 47%** on the analytics platform, comparing July 1 to 30 with November 16 to December 15, 2026.',
       '**Made analytical decisions reusable.** Recorded assumptions and caveats uncovered during analysis so other teams could check when comparisons across groups or periods were valid.',
       '**Guided product and growth decisions.** Defined comparison groups and observation windows for campaign analyses and explained which conclusions the evidence supported.',
-      '**Launched and evaluated a self-service analytics platform.** Connected the catalog to AI assistants and worked with practitioners to compare answers to the same questions with and without domain knowledge.',
+      '**Evaluated AI answers** on the same questions with and without reviewed domain knowledge. In one pilot domain, **automated quality scores rose 76% and average practitioner ratings rose 19%**.',
     ],
     stack: ['Python', 'SQL', 'LLM', 'MCP', 'ETL'],
     projects: ['enterprise-data-intelligence'],

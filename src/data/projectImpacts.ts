@@ -25,37 +25,37 @@ type Locale = 'en' | 'ko';
 export const projectImpacts: Record<Locale, Record<string, ProjectImpact>> = {
   en: {
     'enterprise-data-intelligence': {
-      eyebrow: 'Self-service analytics performance',
-      title: 'March vs. August 2026 (partial month)',
+      eyebrow: 'Self-service analytics · As of December 15, 2026',
+      title: 'Platform usage and AI answer quality',
       items: [
         {
           kind: 'comparison',
-          label: 'Monthly active users',
-          value: '6.3×',
-          caption: 'August users to date compared with the full month of March.',
+          label: '30-day active users',
+          value: '21% growth',
+          caption: 'Unique users in July 1 to 30 vs. November 16 to December 15.',
           bars: [
-            { label: 'March', amount: 1, display: '1×' },
-            { label: 'Aug MTD', amount: 6.3, display: '6.3×' },
+            { label: 'Jul 1 to 30', amount: 100, display: '100%' },
+            { label: 'Nov 16 to Dec 15', amount: 121, display: '121%' },
           ],
         },
         {
           kind: 'comparison',
           label: 'Average response time',
-          value: '81% lower',
-          caption: 'Average wait time dropped to 19% of the March baseline.',
+          value: '47% lower',
+          caption: 'P90 response time also fell 35% over the same periods.',
           bars: [
-            { label: 'March', amount: 1, display: '100%' },
-            { label: 'Aug MTD', amount: 0.19, display: '19%' },
+            { label: 'Jul 1 to 30', amount: 100, display: '100%' },
+            { label: 'Nov 16 to Dec 15', amount: 53, display: '53%' },
           ],
         },
         {
           kind: 'comparison',
-          label: 'P90 response time',
-          value: '82% lower',
-          caption: 'Time taken to respond to 90% of requests.',
+          label: 'Pilot · AI answer quality',
+          value: '76% higher',
+          caption: 'Mean automated score with reviewed knowledge. Practitioners also rated answers 19% higher in November.',
           bars: [
-            { label: 'March', amount: 1, display: '100%' },
-            { label: 'Aug MTD', amount: 0.18, display: '18%' },
+            { label: 'Without knowledge', amount: 100, display: '100%' },
+            { label: 'With knowledge', amount: 176, display: '176%' },
           ],
         },
         {
@@ -317,37 +317,37 @@ export const projectImpacts: Record<Locale, Record<string, ProjectImpact>> = {
   },
   ko: {
     'enterprise-data-intelligence': {
-      eyebrow: '셀프서비스 분석 플랫폼 성과',
-      title: '2026년 3월 대비 8월 중간 집계',
+      eyebrow: '셀프서비스 분석 플랫폼 · 2026년 12월 15일 기준',
+      title: '플랫폼 이용과 AI 답변 품질',
       items: [
         {
           kind: 'comparison',
-          label: '월간 활성 사용자 (MAU)',
-          value: '약 6.3배',
-          caption: '8월 중간 집계만으로 3월 전체 MAU의 약 6.3배에 도달했습니다.',
+          label: '30일 활성 사용자 (MAU)',
+          value: '21% 증가',
+          caption: '7월 1~30일과 11월 16일~12월 15일의 순 사용자를 비교했습니다.',
           bars: [
-            { label: '3월', amount: 1, display: '1×' },
-            { label: '8월 중간 집계', amount: 6.3, display: '6.3×' },
+            { label: '7월 1~30일', amount: 100, display: '100%' },
+            { label: '11월 16일~12월 15일', amount: 121, display: '121%' },
           ],
         },
         {
           kind: 'comparison',
           label: '평균 응답 시간',
-          value: '81% 단축',
-          caption: '평균 대기 시간이 3월의 약 19%로 줄었습니다.',
+          value: '47% 단축',
+          caption: '같은 기간 P90 응답 시간도 35% 단축됐습니다.',
           bars: [
-            { label: '3월', amount: 1, display: '100%' },
-            { label: '8월 중간 집계', amount: 0.19, display: '19%' },
+            { label: '7월 1~30일', amount: 100, display: '100%' },
+            { label: '11월 16일~12월 15일', amount: 53, display: '53%' },
           ],
         },
         {
           kind: 'comparison',
-          label: 'P90 응답 시간',
-          value: '82% 단축',
-          caption: '전체 요청의 90%가 응답을 받기까지 걸린 시간입니다.',
+          label: '시범 분야 · AI 답변 품질',
+          value: '약 76% 상승',
+          caption: '업무 지식 적용 전후의 자동 평가 점수입니다. 11월 실무자 평가에서도 평균 만족도가 약 19% 올랐습니다.',
           bars: [
-            { label: '3월', amount: 1, display: '100%' },
-            { label: '8월 중간 집계', amount: 0.18, display: '18%' },
+            { label: '지식 적용 전', amount: 100, display: '100%' },
+            { label: '지식 적용 후', amount: 176, display: '176%' },
           ],
         },
         {
