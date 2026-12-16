@@ -66,13 +66,12 @@ export const experience: ExperienceItem[] = [
     kind: 'Full-time',
     location: 'Pangyo, South Korea',
     summary:
-      'Design product-growth and campaign-decision analyses, while building self-service data and AI products that make those decisions easier to act on.',
+      'Design the company-wide data catalog and work with business teams to turn findings from individual analyses into knowledge other teams and AI assistants can use.',
     highlights: [
-      '**Designed product and growth analyses for decision-making.** Defined cohorts, exposure and index dates, conversion windows, and comparable baselines to distinguish acquisition, activation, repeat behavior, and campaign impact; validated event coverage and denominators before interpreting results.',
-      '**Built reusable audience-analysis frameworks for campaign planning.** Combined behavioral and regional signals, then checked target precision, coverage, and holdout comparisons before activation.',
-      '**Launched a self-service data intelligence product** that unifies catalog, lineage, and business terminology across Web, MCP, and Slack. In the latest measurement period, it reached **151 MAU and 60.9K requests** while average response time fell **81%, from 21.5s to 4.0s**.',
-      '**Established product-quality operations** with daily adoption reporting, a golden evaluation set for catalog accuracy, weekly consistency checks, and session-level LLM scoring with recurring failure reviews.',
-      '**Turned feedback and observed answer gaps into product improvements.** Automated follow-ups, in-app feedback, and biweekly interviews informed multi-turn conversation, image input, answer editing, and a non-developer interface.',
+      '**Built a shared data catalog.** Worked with domain experts to document metric definitions and exceptions. Modeled relationships between business concepts in an ontology and used data lineage to trace metrics back to their sources.',
+      '**Made analytical decisions reusable.** Recorded assumptions and caveats uncovered during analysis so other teams could check when comparisons across groups or periods were valid.',
+      '**Guided product and growth decisions.** Defined comparison groups and observation windows for campaign analyses and explained which conclusions the evidence supported.',
+      '**Launched and evaluated a self-service analytics platform.** Connected the catalog to AI assistants and worked with practitioners to compare answers to the same questions with and without domain knowledge.',
     ],
     stack: ['Python', 'SQL', 'LLM', 'MCP', 'ETL'],
     projects: ['enterprise-data-intelligence'],

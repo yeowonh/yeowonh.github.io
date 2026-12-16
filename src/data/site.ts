@@ -18,8 +18,8 @@ export const site = {
    * Adapted from the LinkedIn summary. Edit freely; this is your voice.
    */
   intro: [
-    'I am an Analytics Engineer who builds trustworthy AI and data products from ambiguous business questions. At Kakao Mobility, I develop self-service data systems and applied AI workflows; previously, I built evidence-based AI assistants for financial-law and migrant-worker support workflows and co-developed Korean financial embedding benchmarks.',
-    'I work end to end, from data modeling and RAG evaluation to production instrumentation. I use adoption, quality, and latency signals to make trade-offs explicit and guide the next product improvement.',
+    'I’m an Analytics Engineer at Kakao Mobility. I work with business teams to clarify the decision behind a question, choose the right metrics, and explain what the evidence supports.',
+    'My goal is to make each analysis useful to the next team. I connect business terms and metrics to their data sources, then document the assumptions and exceptions we uncover so colleagues and AI assistants can reuse them.',
   ],
 
   url: 'https://yeowonh.github.io',
@@ -46,14 +46,14 @@ export const site = {
   /** "What I'm Doing" cards on the About page. icon = key in Icon.astro */
   services: [
     {
-      icon: 'sparkles',
-      title: 'AI Product Development',
-      text: 'Turn RAG, LLM, and agent capabilities into user-facing products with clear, measurable outcomes.',
+      icon: 'network',
+      title: 'Data & Knowledge Management',
+      text: 'Build a shared catalog where teams can trace a metric to its source and see when its definition applies.',
     },
     {
-      icon: 'network',
-      title: 'RAG & Evaluation',
-      text: 'Design evidence-based RAG pipelines and evaluation systems that make answer quality visible and improvable.',
+      icon: 'sparkles',
+      title: 'AI Products & Evaluation',
+      text: 'Build self-service analytics tools and test whether AI answers reflect the business rules behind each question.',
     },
     {
       icon: 'database',
@@ -72,8 +72,8 @@ export const siteKo = {
   ...site,
   title: 'Analytics Engineer · Applied AI & Data Products',
   intro: [
-    '데이터·AI 제품을 설계하는 Analytics Engineer입니다. Kakao Mobility에서 셀프서비스 데이터 시스템과 Applied AI 워크플로를 만들고 있으며, 이전에는 금융 법률과 이주노동자 지원을 위한 근거 기반 AI 어시스턴트를 개발하고 한국어 금융 임베딩 벤치마크를 공동 구축했습니다.',
-    '데이터 모델링, RAG 평가, 운영 지표를 연결해 제품 품질과 사용자 경험을 함께 개선합니다. 제품 채택, 품질, 응답 속도 데이터를 바탕으로 우선순위와 기술적 선택을 결정합니다.',
+    'Kakao Mobility에서 일하는 Analytics Engineer입니다. 현업과 함께 어떤 결정을 내려야 하는지부터 짚고, 그 결정에 필요한 지표를 설계해 분석 결과와 해석의 한계를 설명합니다.',
+    '제 목표는 한 팀이 분석하며 얻은 지식을 다음 팀의 출발점으로 만드는 것입니다. 업무 용어와 지표를 원천 데이터에 연결하고, 분석 중 확인한 예외와 판단 근거를 카탈로그에 남겨 사람과 AI가 함께 활용할 수 있게 합니다.',
   ],
   location: 'Seongnam, South Korea',
   availability: 'Open to data & AI opportunities',
@@ -84,14 +84,14 @@ export const siteKo = {
   ],
   services: [
     {
-      icon: 'sparkles',
-      title: 'AI Product Development',
-      text: 'RAG, LLM, 에이전트 기술을 실제 사용자 문제와 측정 가능한 제품 성과로 연결합니다.',
+      icon: 'network',
+      title: 'Data & Knowledge Management',
+      text: '지표의 정의와 출처, 적용 조건을 한곳에서 확인할 수 있도록 전사 데이터 카탈로그를 설계합니다.',
     },
     {
-      icon: 'network',
-      title: 'RAG & Evaluation',
-      text: '근거 중심 RAG와 평가 체계를 설계해 답변 품질을 보이게 만들고 지속적으로 개선합니다.',
+      icon: 'sparkles',
+      title: 'AI Products & Evaluation',
+      text: '셀프서비스 분석 도구를 개발하고, AI가 질문에 맞는 업무 기준을 적용했는지 현업과 함께 검증합니다.',
     },
     {
       icon: 'database',

@@ -8,24 +8,24 @@ const { locale = 'en' } = Astro.props;
 const ko = locale === 'ko';
 const screens = [
   {
-    image: chatMockup,
-    title: ko ? '채팅 · 업무 맥락을 이해하는 데이터 어시스턴트' : 'Chat · a data assistant with business context',
-    label: '01 / CHAT',
-    description: ko ? '자연어 질문에서 데이터 탐색과 분석으로 이어지는 채팅 경험입니다. 비즈니스 정의와 업무 규칙을 답변의 맥락으로 활용합니다.' : 'A chat experience connecting natural-language questions to data discovery and analysis, using business definitions and rules as answer context.',
-    alt: ko ? '실제 쿼리챗 UI 코드를 참고한 목업. 영문 메뉴, 대화 내역, 권한·데이터 기준 설정, 사용 팁, 질문 예시와 입력창' : 'Mockup based on the Query Chat UI code, with English navigation, conversation history, permission and data-basis controls, usage tips, sample prompts, and composer',
+    image: catalogMockup,
+    title: ko ? '지표의 출처를 따라가는 데이터 카탈로그' : 'Tracing a metric to its source',
+    label: '01 / DATA CATALOG',
+    description: ko ? '카탈로그에서 지표를 선택하면 원천 데이터와 중간 가공 단계를 따라가며 정의와 계산 근거를 확인할 수 있습니다.' : 'Select a metric to inspect its definition and trace each transformation back to the original data.',
+    alt: ko ? '예시 데이터의 출처와 가공 관계를 보여주는 카탈로그 목업' : 'Illustrative data catalog showing sources and transformations',
   },
   {
-    image: catalogMockup,
-    title: ko ? '카탈로그 · 리니지와 비즈니스 의미를 한곳에서' : 'Catalog · lineage and business meaning in one place',
-    label: '02 / DATA CATALOG',
-    description: ko ? '서비스별 테이블을 탐색하고, 리니지·테이블 상세·온톨로지와 용어 사전으로 데이터의 출처와 해석 기준을 확인합니다.' : 'Browse service-level tables and inspect data origins and interpretation rules through lineage, table details, ontology, and the business glossary.',
-    alt: ko ? '실제 카탈로그 UI 코드를 참고한 목업. 밝은 테이블 탐색 사이드바, 테이블 정보·데이터 흐름 탭, 리니지 그래프와 우측 선택 노드의 원천·파생 관계' : 'Mockup based on the catalog UI code, with a light table sidebar, table-detail and data-flow tabs, lineage graph, and a right inspector showing upstream and downstream relationships',
+    image: chatMockup,
+    title: ko ? '같은 기준으로 답하는 데이터 어시스턴트' : 'Using shared definitions in AI answers',
+    label: '02 / CHAT',
+    description: ko ? '자연어로 질문하면 카탈로그에 정리한 업무 용어와 지표 정의를 바탕으로 분석을 시작할 수 있습니다.' : 'Ask a question in everyday language and start an analysis using the business terms and metric definitions in the catalog.',
+    alt: ko ? '가상의 질문을 사용한 데이터 어시스턴트 목업' : 'Illustrative analytics assistant with sample questions',
   },
 ];
 ---
 
 <section class="product-screens" aria-label={ko ? '채팅과 카탈로그 제품 목업' : 'Chat and catalog product mockups'}>
-  <p class="mockup-note">{ko ? '실제 UI 코드를 참고해 화면 배치를 재구성하고 내부 문구를 영어로 옮긴 목업입니다. 대화·테이블 정보는 예시이며 실제 운영 화면 캡처가 아닙니다. 이미지를 누르면 크게 볼 수 있습니다.' : 'Mockups based on the actual UI layout, with English labels and sample conversations and tables. These are not production screenshots. Select an image to view it at full size.'}</p>
+  <p class="mockup-note">{ko ? '아래 화면은 가상의 데이터와 질문으로 구성한 예시입니다.' : 'These mockups use fictional data and sample questions.'}</p>
   {screens.map(screen => (
     <figure>
       <figcaption>
